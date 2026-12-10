@@ -1,0 +1,71 @@
+name: testting-arena
+hosts:
+  - name: linux-host
+    base_box:
+      image: Ubuntu-Nginx-WebServer
+      mgmt_user: ubuntu
+    flavor: mcte.webdashboard
+    hidden: false
+  - name: linux-host-2
+    base_box:
+      image: Ubuntu-Nginx-WebServer
+      mgmt_user: ubuntu
+    flavor: mcte.webdashboard
+    hidden: false
+  - name: linux-host-3
+    base_box:
+      image: Ubuntu-Nginx-WebServer
+      mgmt_user: ubuntu
+    flavor: mcte.webdashboard
+    hidden: false
+routers:
+  - name: router
+    base_box:
+      image: Branch-Office-Router-Debian
+      mgmt_user: debian
+    flavor: standard.small
+    hidden: false
+  - name: router-3
+    base_box:
+      image: Branch-Office-Router-Debian
+      mgmt_user: debian
+    flavor: standard.small
+    hidden: false
+networks:
+  - name: subnet-zone-3
+    cidr: 10.20.3.0/24
+    accessible_by_user: true
+    hidden: false
+  - name: subnet-zone-2
+    cidr: 10.20.2.0/24
+    accessible_by_user: true
+    hidden: false
+  - name: subnet-zone
+    cidr: 10.20.1.0/24
+    accessible_by_user: true
+    hidden: false
+net_mappings:
+  - host: linux-host
+    network: subnet-zone
+    ip: 10.20.1.10
+  - host: linux-host-2
+    network: subnet-zone-2
+    ip: 10.20.2.10
+  - host: linux-host-3
+    network: subnet-zone-3
+    ip: 10.20.3.10
+router_mappings:
+  - router: router
+    network: subnet-zone
+    ip: 10.20.1.1
+  - router: router
+    network: subnet-zone-2
+    ip: 10.20.2.1
+  - router: router-3
+    network: subnet-zone-3
+    ip: 10.20.3.1
+groups:
+  - name: mcte-vms
+    nodes:
+      - router
+      - router-3
